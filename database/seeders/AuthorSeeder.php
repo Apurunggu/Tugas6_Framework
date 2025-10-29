@@ -10,11 +10,11 @@ class AuthorSeeder extends Seeder
     public function run(): void
     {
         DB::table('authors')->insert([
-            ['name' => 'Tere Liye', 'nationality' => 'Indonesia'],
-            ['name' => 'Andrea Hirata', 'nationality' => 'Indonesia'],
-            ['name' => 'J.K. Rowling', 'nationality' => 'UK'],
-            ['name' => 'George Orwell', 'nationality' => 'UK'],
-            ['name' => 'Ernest Hemingway', 'nationality' => 'USA'],
+            ['name' => 'Tere Liye', 'bio' => 'Penulis novel terkenal asal Indonesia.'],
+            ['name' => 'Andrea Hirata', 'bio' => 'Penulis Laskar Pelangi.'],
+            ['name' => 'J.K. Rowling', 'bio' => 'Penulis seri Harry Potter dari Inggris.'],
+            ['name' => 'George Orwell', 'bio' => 'Penulis 1984 dan Animal Farm.'],
+            ['name' => 'Ernest Hemingway', 'bio' => 'Penulis pemenang Nobel asal Amerika Serikat.'],
         ]);
     }
 }

@@ -2,38 +2,67 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Genre;
+use Illuminate\Http\Request;
 
 class GenreController extends Controller
 {
-    // READ ALL DATA
+    // GET /api/genres
     public function index()
     {
-        $genres = Genre::all();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'List Data Genre',
-            'data' => $genres
-        ], 200);
+        return response()->json(Genre::all());
     }
 
-    // CREATE DATA
+    // GET /api/genres/{id}
+    public function show($id)
+    {
+        $genre = Genre::find($id);
+
+        if (!$genre) {
+            return response()->json(['message' => 'Genre tidak ditemukan'], 404);
+        }
+
+        return response()->json($genre);
+    }
+
+    // POST /api/genres
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:100'
         ]);
 
-        $genre = Genre::create([
-            'name' => $request->name
+        $genre = Genre::create($request->all());
+        return response()->json($genre, 201);
+    }
+
+    // PUT /api/genres/{id}
+    public function update(Request $request, $id)
+    {
+        $genre = Genre::find($id);
+
+        if (!$genre) {
+            return response()->json(['message' => 'Genre tidak ditemukan'], 404);
+        }
+
+        $request->validate([
+            'name' => 'required|string|max:100'
         ]);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Genre berhasil ditambahkan',
-            'data' => $genre
-        ], 201);
+        $genre->update($request->all());
+        return response()->json($genre);
+    }
+
+    // DELETE /api/genres/{id}
+    public function destroy($id)
+    {
+        $genre = Genre::find($id);
+
+        if (!$genre) {
+            return response()->json(['message' => 'Genre tidak ditemukan'], 404);
+        }
+
+        $genre->delete();
+        return response()->json(['message' => 'Genre berhasil dihapus']);
     }
 }
