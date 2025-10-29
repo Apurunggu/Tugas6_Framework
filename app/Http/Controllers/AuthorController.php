@@ -7,13 +7,13 @@ use Illuminate\Http\Request;
 
 class AuthorController extends Controller
 {
-    // GET /api/authors
+    // 🔹 GET /api/authors
     public function index()
     {
-        return response()->json(Author::all());
+        return response()->json(Author::all(), 200);
     }
 
-    // GET /api/authors/{id}
+    // 🔹 GET /api/authors/{id}
     public function show($id)
     {
         $author = Author::find($id);
@@ -22,10 +22,10 @@ class AuthorController extends Controller
             return response()->json(['message' => 'Author tidak ditemukan'], 404);
         }
 
-        return response()->json($author);
+        return response()->json($author, 200);
     }
 
-    // POST /api/authors
+    // 🔹 POST /api/authors
     public function store(Request $request)
     {
         $request->validate([
@@ -33,11 +33,11 @@ class AuthorController extends Controller
             'country' => 'nullable|string|max:100',
         ]);
 
-        $author = Author::create($request->all());
-        return response()->json($author, 201);
+        $author = Author::create($request->only(['name', 'country']));
+        return response()->json(['message' => 'Author berhasil ditambahkan', 'data' => $author], 201);
     }
 
-    // PUT /api/authors/{id}
+    // 🔹 PUT /api/authors/{id}
     public function update(Request $request, $id)
     {
         $author = Author::find($id);
@@ -51,11 +51,11 @@ class AuthorController extends Controller
             'country' => 'nullable|string|max:100',
         ]);
 
-        $author->update($request->all());
-        return response()->json($author);
+        $author->update($request->only(['name', 'country']));
+        return response()->json(['message' => 'Author berhasil diperbarui', 'data' => $author], 200);
     }
 
-    // DELETE /api/authors/{id}
+    // 🔹 DELETE /api/authors/{id}
     public function destroy($id)
     {
         $author = Author::find($id);
@@ -65,6 +65,6 @@ class AuthorController extends Controller
         }
 
         $author->delete();
-        return response()->json(['message' => 'Author berhasil dihapus']);
+        return response()->json(['message' => 'Author berhasil dihapus'], 200);
     }
 }
